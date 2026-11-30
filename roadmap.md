@@ -6,5 +6,7 @@
 - [x] Leaderboard and awards
 - [x] Author packages, submissions, and administration
 - [ ] Responsive and end-to-end checks
-- [x] Add the ten supplied books and covers; keep A Thousand Little Cuts as title 11
+- [x] Replace temporary classics with ten supplied books and keep A Thousand Little Cuts as title 11
+- [x] Add synopsis-based, clearly labeled editorial content for each book; keep poll drafts unpublished until approved
+- [ ] Assign initial administrator — waiting for the email of an existing reader account
 - [ ] Verified online payments — waiting for payment provider

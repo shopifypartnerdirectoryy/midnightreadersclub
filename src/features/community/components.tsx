@@ -5,10 +5,15 @@ import { useReader } from './auth';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { useQueryClient } from '@tanstack/react-query';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type {Book,Contribution,Engagement} from './types';
 export function BookCard({book,stats}:{book:Book;stats?:Engagement | undefined}) {
- return <article className="book-card"><div className="book-cover"><Link to="/books/$slug" params={{slug:book.slug}}><img src={book.cover_url} alt={`${book.title} by ${book.author}`} loading="lazy"/></Link><Button asChild variant="ghost" size="icon" className="bookmark" title="Add to your shelf"><Link to="/books/$slug" params={{slug:book.slug}} aria-label={`Add ${book.title} to shelf`}><Bookmark size={15}/></Link></Button>{book.featured&&<span className="book-label">EDITOR'S PICK</span>}</div><Link to="/books/$slug" params={{slug:book.slug}}><h3>{book.title}</h3></Link><p className="book-author">{book.author}</p><div className="book-meta"><span className="flex items-center gap-1"><Star size={11} className="text-gold"/>{stats?.rating?Number(stats.rating).toFixed(1):'Not rated'}</span><span>{book.genre}</span></div></article>;
+ return <article className="book-card"><div className="book-cover"><Link to="/books/$slug" params={{slug:book.slug}}><CoverImage src={book.cover_url} alt={`${book.title} by ${book.author}`}/></Link><Button asChild variant="ghost" size="icon" className="bookmark" title="Add to your shelf"><Link to="/books/$slug" params={{slug:book.slug}} aria-label={`Add ${book.title} to shelf`}><Bookmark size={15}/></Link></Button>{book.featured&&<span className="book-label">EDITOR'S PICK</span>}</div><Link to="/books/$slug" params={{slug:book.slug}}><h3>{book.title}</h3></Link><p className="book-author">{book.author}</p><div className="book-meta"><span className="flex items-center gap-1"><Star size={11} className="text-gold"/>{stats?.rating?Number(stats.rating).toFixed(1):'Not rated'}</span><span>{book.genre}</span></div></article>;
+}
+export function CoverImage({src,alt,className}:{src:string;alt:string;className?:string}) {
+ const [resolved,setResolved]=useState(()=>src.startsWith('storage:')?'':src);
+ useEffect(()=>{let active=true;if(!src.startsWith('storage:')){setResolved(src);return()=>{active=false;};}const path=src.slice('storage:'.length);if(!path){setResolved('');return()=>{active=false;};}void supabase.storage.from('book-covers').createSignedUrl(path,86_400).then(({data,error})=>{if(active)setResolved(error?'':data.signedUrl);},()=>{if(active)setResolved('');});return()=>{active=false;};},[src]);
+ return resolved?<img src={resolved} alt={alt} className={className} loading="lazy"/>:<div className={`grid min-h-24 place-items-center text-center text-xs text-muted-foreground ${className??''}`} role="img" aria-label={`${alt} cover`}><span>Cover unavailable</span></div>;
 }
 export function SignInPrompt({action='join the conversation'}:{action?:string}) {return <div className="flex flex-wrap items-center gap-3 py-5 text-sm text-muted-foreground"><BookOpen size={17}/><span>Sign in to {action}.</span><Button asChild size="sm"><Link to="/auth">Sign in / Join</Link></Button></div>;}
 export function PageHeading({title,description}:{title:string;description:string}) {return <div className="page-heading"><h1>{title}</h1><p>{description}</p></div>;}
