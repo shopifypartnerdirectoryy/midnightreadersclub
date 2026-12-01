@@ -731,37 +731,58 @@ export type Database = {
       book_engagement: {
         Row: {
           book_id: string | null
+          comments: number | null
           completed: number | null
           discussions: number | null
+          dropped: number | null
           likes: number | null
+          next_reads: number | null
+          on_hold: number | null
           participants: number | null
           rating: number | null
           ratings: number | null
           reading: number | null
+          reviews: number | null
           votes: number | null
+          want_to_read: number | null
+          want_to_reread: number | null
         }
         ComputedFields: never
         Insert: {
           book_id?: string | null
+          comments?: never
           completed?: never
           discussions?: never
+          dropped?: never
           likes?: never
+          next_reads?: never
+          on_hold?: never
           participants?: never
           rating?: never
           ratings?: never
           reading?: never
+          reviews?: never
           votes?: never
+          want_to_read?: never
+          want_to_reread?: never
         }
         Update: {
           book_id?: string | null
+          comments?: never
           completed?: never
           discussions?: never
+          dropped?: never
           likes?: never
+          next_reads?: never
+          on_hold?: never
           participants?: never
           rating?: never
           ratings?: never
           reading?: never
+          reviews?: never
           votes?: never
+          want_to_read?: never
+          want_to_reread?: never
         }
         Relationships: []
       }
@@ -791,6 +812,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      valid_book_benchmarks: { Args: { value: Json }; Returns: boolean }
     }
     Enums: {
       app_role: "admin" | "moderator" | "user"

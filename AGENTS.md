@@ -35,3 +35,5 @@ use the editor.
 - Store editorial content, display benchmarks and genuine reader interactions separately; only genuine records feed competition aggregates.
 - Store administrator roles separately and verify them server-side before administration; never infer privileges from profile metadata.
 - Keep synopsis-based editorial drafting in the community feature area and store examples as editorial records so they never become reader activity.
+- Resolve public book display figures through a shared statistics module: explicitly saved benchmarks override the corresponding display only, while untouched figures fall back to genuine aggregates and competition uses only book_engagement.
+- Use periodic TanStack Query refetching for open public catalogue views so administrator saves reach other sessions without exposing private activity or relying on a Realtime subscription.

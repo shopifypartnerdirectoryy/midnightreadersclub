@@ -21,4 +21,4 @@ export const getCommunity = createServerFn({method:'GET'}).handler(async()=>{
  const participantRows=(participants.data??[]).flatMap(row=>Array.from({length:row.participant_count??0},()=>({event_id:row.event_id??'',choice:row.choice})));
  return {books:books.data??[],contributions:contributions.data??[],events:events.data??[],engagement:engagement.data??[],settings:settings.data??[],participants:participantRows};
 });
-export const communityQuery=queryOptions({queryKey:['community'],queryFn:()=>getCommunity(),staleTime:30000});
+export const communityQuery=queryOptions({queryKey:['community'],queryFn:()=>getCommunity(),staleTime:15000,refetchInterval:15000,refetchOnWindowFocus:'always'});
