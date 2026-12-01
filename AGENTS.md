@@ -34,3 +34,4 @@ use the editor.
 - Public catalogue reads use a server publishable client and TanStack Query; private reader writes use the generated browser client with owner-scoped RLS.
 - Store editorial content, display benchmarks and genuine reader interactions separately; only genuine records feed competition aggregates.
 - Store administrator roles separately and verify them server-side before administration; never infer privileges from profile metadata.
+- Keep synopsis-based editorial drafting in the community feature area and store examples as editorial records so they never become reader activity.
