@@ -18,16 +18,17 @@ export type Database = {
         Row: {
           action: string
           actor_id: string | null
-          changes: Json
+          changes: NonNullable<Json>
           created_at: string
           entity: string
           entity_id: string | null
           id: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_id?: string | null
-          changes?: Json
+          changes?: NonNullable<Json>
           created_at?: string
           entity: string
           entity_id?: string | null
@@ -36,7 +37,7 @@ export type Database = {
         Update: {
           action?: string
           actor_id?: string | null
-          changes?: Json
+          changes?: NonNullable<Json>
           created_at?: string
           entity?: string
           entity_id?: string | null
@@ -66,6 +67,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           admin_note?: string
           amount: number
@@ -125,6 +127,7 @@ export type Database = {
           rating: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           book_id: string
           id?: string
@@ -164,11 +167,11 @@ export type Database = {
       books: {
         Row: {
           author: string
-          benchmarks: Json
+          benchmarks: NonNullable<Json>
           cover_url: string
           created_at: string
           description: string
-          discussion_prompts: Json
+          discussion_prompts: NonNullable<Json>
           eligible: boolean
           featured: boolean
           format: string
@@ -185,13 +188,14 @@ export type Database = {
           title: string
           total_pages: number
         }
+        ComputedFields: never
         Insert: {
           author: string
-          benchmarks?: Json
+          benchmarks?: NonNullable<Json>
           cover_url?: string
           created_at?: string
           description?: string
-          discussion_prompts?: Json
+          discussion_prompts?: NonNullable<Json>
           eligible?: boolean
           featured?: boolean
           format?: string
@@ -210,11 +214,11 @@ export type Database = {
         }
         Update: {
           author?: string
-          benchmarks?: Json
+          benchmarks?: NonNullable<Json>
           cover_url?: string
           created_at?: string
           description?: string
-          discussion_prompts?: Json
+          discussion_prompts?: NonNullable<Json>
           eligible?: boolean
           featured?: boolean
           format?: string
@@ -241,11 +245,12 @@ export type Database = {
           ends_at: string | null
           id: string
           kind: string
-          options: Json
+          options: NonNullable<Json>
           published: boolean
           starts_at: string | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           book_id?: string | null
           created_at?: string
@@ -253,7 +258,7 @@ export type Database = {
           ends_at?: string | null
           id?: string
           kind: string
-          options?: Json
+          options?: NonNullable<Json>
           published?: boolean
           starts_at?: string | null
           title: string
@@ -265,7 +270,7 @@ export type Database = {
           ends_at?: string | null
           id?: string
           kind?: string
-          options?: Json
+          options?: NonNullable<Json>
           published?: boolean
           starts_at?: string | null
           title?: string
@@ -290,15 +295,16 @@ export type Database = {
       community_settings: {
         Row: {
           key: string
-          value: Json
+          value: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           key: string
-          value?: Json
+          value?: NonNullable<Json>
         }
         Update: {
           key?: string
-          value?: Json
+          value?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -311,6 +317,7 @@ export type Database = {
           name: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -342,6 +349,7 @@ export type Database = {
           contribution_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           contribution_id: string
           user_id: string
@@ -380,6 +388,7 @@ export type Database = {
           title: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           body: string
           book_id?: string | null
@@ -443,6 +452,7 @@ export type Database = {
           goal: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           choice?: number | null
           created_at?: string
@@ -480,6 +490,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           book_id: string
           id?: string
@@ -523,6 +534,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           body?: string
           created_at?: string
@@ -560,6 +572,7 @@ export type Database = {
           interests: string[]
           username: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           biography?: string
@@ -594,6 +607,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           book_id: string
           category?: string
@@ -650,6 +664,7 @@ export type Database = {
           total_pages: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           book_id: string
           category: string
@@ -698,6 +713,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role?: Database["public"]["Enums"]["app_role"]
@@ -724,6 +740,7 @@ export type Database = {
           reading: number | null
           votes: number | null
         }
+        ComputedFields: never
         Insert: {
           book_id?: string | null
           completed?: never
@@ -747,6 +764,23 @@ export type Database = {
           votes?: never
         }
         Relationships: []
+      }
+      event_participation_counts: {
+        Row: {
+          choice: number | null
+          event_id: string | null
+          participant_count: number | null
+        }
+        ComputedFields: never
+        Relationships: [
+          {
+            foreignKeyName: "event_participants_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "community_events"
+            referencedColumns: ["id"]
+          },
+        ]
       }
     }
     Functions: {
