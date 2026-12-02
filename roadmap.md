@@ -13,7 +13,7 @@
 
 ## Expanded platform brief
 - [x] Inspect existing saved book figures and public reading-room data
-- [ ] Connect all fourteen saved display statistics to every public book room; validate saves and verify two books
+- [x] Connect all fourteen saved display statistics to every public book room; validate saves and verify two books as a temporary test administrator, restore original figures, and check phone layout
 - [ ] Membership requests, separate verified payments, approvals and truthful active-member totals — payment instructions needed
 - [ ] Expand book management, bulk statistics correction and audit visibility
 - [ ] Server-side 100-item editorial generation, resumable batches and approval controls

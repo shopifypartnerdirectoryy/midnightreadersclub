@@ -7,8 +7,10 @@ import { toast } from 'sonner';
 import { useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import type {Book,Contribution,Engagement} from './types';
+import {resolveBookStatistics} from './statistics';
 export function BookCard({book,stats}:{book:Book;stats?:Engagement | undefined}) {
- return <article className="book-card"><div className="book-cover"><Link to="/books/$slug" params={{slug:book.slug}}><CoverImage src={book.cover_url} alt={`${book.title} by ${book.author}`}/></Link><Button asChild variant="ghost" size="icon" className="bookmark" title="Add to your shelf"><Link to="/books/$slug" params={{slug:book.slug}} aria-label={`Add ${book.title} to shelf`}><Bookmark size={15}/></Link></Button>{book.featured&&<span className="book-label">EDITOR'S PICK</span>}</div><Link to="/books/$slug" params={{slug:book.slug}}><h3>{book.title}</h3></Link><p className="book-author">{book.author}</p><div className="book-meta"><span className="flex items-center gap-1"><Star size={11} className="text-gold"/>{stats?.rating?Number(stats.rating).toFixed(1):'Not rated'}</span><span>{book.genre}</span></div></article>;
+ const {display,benchmarks}=resolveBookStatistics(book,stats);
+ return <article className="book-card"><div className="book-cover"><Link to="/books/$slug" params={{slug:book.slug}}><CoverImage src={book.cover_url} alt={`${book.title} by ${book.author}`}/></Link><Button asChild variant="ghost" size="icon" className="bookmark" title="Add to your shelf"><Link to="/books/$slug" params={{slug:book.slug}} aria-label={`Add ${book.title} to shelf`}><Bookmark size={15}/></Link></Button>{book.featured&&<span className="book-label">EDITOR'S PICK</span>}</div><Link to="/books/$slug" params={{slug:book.slug}}><h3>{book.title}</h3></Link><p className="book-author">{book.author}</p><div className="book-meta"><span className="flex items-center gap-1"><Star size={11} className="text-gold"/>{display.average_rating?display.average_rating.toFixed(1):'Not rated'}{benchmarks.average_rating!==undefined&&<span className="text-[8px] text-muted-foreground"> · benchmark</span>}</span><span>{book.genre}</span></div></article>;
 }
 export function CoverImage({src,alt,className}:{src:string;alt:string;className?:string}) {
  const [resolved,setResolved]=useState(()=>src.startsWith('storage:')?'':src);
