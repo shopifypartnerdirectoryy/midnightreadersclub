@@ -43,6 +43,13 @@
       "when": 1796121956037,
       "tag": "0005_validate_book_benchmarks_and_complete_public_aggregates",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796423457392,
+      "tag": "0006_reader_memberships",
+      "breakpoints": true
     }
   ]
 }

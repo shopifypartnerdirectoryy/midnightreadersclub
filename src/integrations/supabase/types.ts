@@ -595,6 +595,51 @@ export type Database = {
         }
         Relationships: []
       }
+      reader_memberships: {
+        Row: {
+          amount: number
+          approved_at: string | null
+          created_at: string
+          expires_at: string | null
+          id: string
+          payment_status: string
+          payment_verified_at: string | null
+          request_status: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount?: number
+          approved_at?: string | null
+          created_at?: string
+          expires_at?: string | null
+          id?: string
+          payment_status?: string
+          payment_verified_at?: string | null
+          request_status?: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          approved_at?: string | null
+          created_at?: string
+          expires_at?: string | null
+          id?: string
+          payment_status?: string
+          payment_verified_at?: string | null
+          request_status?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reader_memberships_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       reader_shelves: {
         Row: {
           book_id: string
@@ -728,6 +773,13 @@ export type Database = {
       }
     }
     Views: {
+      active_reader_membership_count: {
+        Row: {
+          active_count: number | null
+        }
+        ComputedFields: never
+        Relationships: []
+      }
       book_engagement: {
         Row: {
           book_id: string | null
